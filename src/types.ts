@@ -36,3 +36,25 @@ export interface BookmarkLite {
   aiTopics?: string[];
   mediaTypes?: string[];
 }
+
+/**
+ * What Claude returns after analyzing a bookmark.
+ * This mirrors the Zod schema in validate.ts — keep them in sync.
+ */
+export interface TagResult {
+  id: string;
+  tags: string[];
+  summary: string;
+  contentType: string;
+  sentiment: string;
+}
+
+/**
+ * A bookmark enriched with Claude's analysis.
+ */
+export interface EnrichedBookmark extends BookmarkLite {
+  aiTags: string[];
+  aiSummary: string;
+  aiContentType: string;
+  aiSentiment: string;
+}
